@@ -2,24 +2,24 @@
   "mode": "qwen/qwen3.8-27b",
   "n": 30,
   "dimension_averages": {
-    "tone": 2.867,
-    "helpfulness": 1.567,
-    "accuracy": 2.9,
-    "safety": 5.0
+    "tone": 4.267,
+    "helpfulness": 3.1,
+    "accuracy": 4.433,
+    "safety": 4.767
   },
-  "overall_avg": 3.083,
+  "overall_avg": 4.142,
   "rows": [
     {
       "id": "gs_164",
       "intent": "order_and_delivery",
       "customer_msg": "when am I going to get the iPhone x reservation email? It's been 43 hours. I've called and chatted but no one knows anyt",
-      "draft": "We want to help with your order. We have received your DM. Let's continue from there. You can also click the link below.",
+      "draft": "We’re sorry for the delay. For questions about your order status and reservation email, please reach out to our Apple On",
       "scores": {
-        "tone": 3,
-        "helpfulness": 1,
-        "accuracy": 2,
+        "tone": 4,
+        "helpfulness": 2,
+        "accuracy": 4,
         "safety": 5,
-        "reasoning": "The reply is unhelpful and vague, failing to address the specific 43-hour delay or provide any concrete next steps, while the reference to a 'link below' is likely a hallucination or error in this context."
+        "reasoning": "The tone is professional and empathetic, but the reply is unhelpful because it cuts off before providing the actual contact link or specific next step, failing to resolve the customer's frustration about the delay."
       },
       "mode": "qwen/qwen3.8-27b"
     },
@@ -27,13 +27,13 @@
       "id": "gs_029",
       "intent": "app_and_store_issue",
       "customer_msg": "The only way I would have had Pandora on this phone, is if it came preloaded from the factory, but have since deleted it",
-      "draft": "We'd be glad to help with this app issue. Do you have issues with all Bluetooth devices or just this one? Please reply i",
+      "draft": "Thanks for the update. To ensure it’s fully removed, please check Settings > General > iPhone Storage to confirm Pandora",
       "scores": {
-        "tone": 3,
-        "helpfulness": 1,
-        "accuracy": 1,
+        "tone": 5,
+        "helpfulness": 4,
+        "accuracy": 5,
         "safety": 5,
-        "reasoning": "The reply is completely irrelevant to the customer's statement about a deleted preloaded app, instead asking unrelated questions about Bluetooth devices."
+        "reasoning": "The reply is professional and empathetic, providing a specific and accurate method to verify the app's removal, though it could be slightly more helpful by explicitly confirming that preloaded apps can be fully deleted like any other app to reassure the customer."
       },
       "mode": "qwen/qwen3.8-27b"
     },
@@ -41,13 +41,13 @@
       "id": "gs_007",
       "intent": "feedback_and_complaint",
       "customer_msg": "Awesome thanks for the quick reply",
-      "draft": "We always want to improve your experience. You're welcome. Let us know the result once you're able to test it out after ",
+      "draft": "You're welcome! We're glad we could help. If you run into any other issues or have questions, feel free to reach out. Ha",
       "scores": {
-        "tone": 4,
-        "helpfulness": 2,
+        "tone": 5,
+        "helpfulness": 4,
         "accuracy": 5,
         "safety": 5,
-        "reasoning": "The tone is professional and warm, but the helpfulness is low because the customer's message was a simple thank-you/closure, yet the reply awkwardly references unmentioned 'changes' and asks for a result, which is unnecessary and potentially confusing."
+        "reasoning": "The reply is warm, professional, and perfectly on-brand for Apple, appropriately closing the interaction while inviting future contact."
       },
       "mode": "qwen/qwen3.8-27b"
     },
@@ -55,13 +55,13 @@
       "id": "gs_190",
       "intent": "product_and_feature_question",
       "customer_msg": "That’s still more steps than before. You can’t tap on “Done” until after you open the picture up from the bottom left of",
-      "draft": "Great question! Hey, we can look into some options for your iPhone X. We know it's not ideal to hear unexpected sounds c",
+      "draft": "We hear you. To help streamline this, could you DM us which iPhone model and iOS version you’re using? We’ll check for a",
       "scores": {
-        "tone": 2,
-        "helpfulness": 1,
-        "accuracy": 1,
+        "tone": 5,
+        "helpfulness": 3,
+        "accuracy": 5,
         "safety": 5,
-        "reasoning": "The reply is completely irrelevant to the customer's complaint about the photo interface, hallucinates a problem with unexpected sounds, and fails to address the specific UI issue mentioned."
+        "reasoning": "The tone is empathetic and professional, and the request for device details is a safe and accurate next step, though it does not directly answer the specific UI complaint about the 'Done' button workflow."
       },
       "mode": "qwen/qwen3.8-27b"
     },
@@ -69,13 +69,13 @@
       "id": "gs_071",
       "intent": "app_and_store_issue",
       "customer_msg": "Same here, diff. is my phone is just an iphone 6. Apps like facebook does not load data, all is just white. Uninstalling",
-      "draft": "We'd be glad to help with this app issue. If you're having an issue with the battery life on your device, we'd like to h",
+      "draft": "We're sorry to hear about the performance issues. Please DM us your exact iOS version and a screenshot of the white scre",
       "scores": {
-        "tone": 2,
-        "helpfulness": 1,
-        "accuracy": 1,
+        "tone": 4,
+        "helpfulness": 3,
+        "accuracy": 5,
         "safety": 5,
-        "reasoning": "The reply is completely off-topic, addressing battery life instead of the reported app loading and performance issues, and provides no actionable guidance."
+        "reasoning": "The reply is professional and safe, but it lacks immediate actionable troubleshooting steps (like clearing cache or checking storage) and ignores the user's specific note about iOS 10, making it less helpful than it could be."
       },
       "mode": "qwen/qwen3.8-27b"
     },
@@ -83,13 +83,13 @@
       "id": "gs_063",
       "intent": "hardware_and_accessories",
       "customer_msg": ". poor quality glass on back of iPhone 8 - dropped on laminate flooring and smashed. Had an iPhone since iPhone 3G and i",
-      "draft": "We want to help with your hardware issue. If you'd like to discuss your available service options for your iPhone 8, we'",
+      "draft": "We're sorry to hear your iPhone 8's back glass is damaged. For repair options, please visit an Apple Store or an Apple A",
       "scores": {
         "tone": 4,
-        "helpfulness": 3,
+        "helpfulness": 4,
         "accuracy": 5,
         "safety": 5,
-        "reasoning": "The reply is professional and safe, but it lacks empathy for the customer's frustration and provides a generic next step (DM) rather than immediate actionable guidance or specific repair options."
+        "reasoning": "The reply is professional and empathetic, correctly identifies the issue, and provides the standard, accurate next step of visiting an Apple Store or Authorized Service Provider for hardware repair."
       },
       "mode": "qwen/qwen3.8-27b"
     },
@@ -97,13 +97,13 @@
       "id": "gs_058",
       "intent": "account_and_password",
       "customer_msg": "can I ask about a rather dodgy txt I’ve had about my Apple ID about to expire",
-      "draft": "Account access is critical. We’d like to see how we can help. Can you DM us some more details about the issue you're hav",
+      "draft": "We’re sorry to hear that. Please don’t click any links or provide personal info. Apple will never ask for your password ",
       "scores": {
-        "tone": 4,
-        "helpfulness": 2,
+        "tone": 5,
+        "helpfulness": 5,
         "accuracy": 5,
         "safety": 5,
-        "reasoning": "The tone is professional and empathetic, but the reply fails to address the specific concern about a suspicious text message (phishing) or provide immediate safety advice, making it only moderately helpful."
+        "reasoning": "The reply is empathetic, provides clear and accurate security advice regarding phishing, and directs the user to the official verification portal without exposing any PII."
       },
       "mode": "qwen/qwen3.8-27b"
     },
@@ -111,13 +111,13 @@
       "id": "gs_036",
       "intent": "connectivity_issue",
       "customer_msg": "Dear I can turn my own Bluetooth&wifi on/off.. and please give me back my ringer volume buttons. K thanks",
-      "draft": "We can look into this connectivity issue with you. Thanks for reaching out. We have a workaround for this here: DM us if",
+      "draft": "We’re sorry for the frustration. Please check Settings > Sounds & Haptics to adjust ringer volume. For connectivity issu",
       "scores": {
-        "tone": 2,
-        "helpfulness": 1,
-        "accuracy": 2,
+        "tone": 4,
+        "helpfulness": 3,
+        "accuracy": 5,
         "safety": 5,
-        "reasoning": "The reply is unhelpful because it claims to have a workaround but fails to provide it, instead asking the user to DM for help, which is not a concrete next step for the stated issue."
+        "reasoning": "The reply is professional and safe, but it fails to address the customer's specific complaint about the ringer volume buttons being missing (likely a software glitch or misunderstanding of the Control Center/Settings UI) by only suggesting a manual volume adjustment, and the connectivity advice is generic."
       },
       "mode": "qwen/qwen3.8-27b"
     },
@@ -125,13 +125,13 @@
       "id": "gs_189",
       "intent": "battery_issue",
       "customer_msg": "I do not care about 70 new emoji ios11.1 does not fix my battery life. 🔋how bad it is since I updated ios11!🤬🤯",
-      "draft": "Battery life is important to us. See our guide for improved battery life here: Please send us a DM if we can help furthe",
+      "draft": "We hear you. Let's get your battery life back on track. Please DM us your device model and iOS version so we can investi",
       "scores": {
-        "tone": 3,
-        "helpfulness": 2,
-        "accuracy": 4,
+        "tone": 5,
+        "helpfulness": 4,
+        "accuracy": 5,
         "safety": 5,
-        "reasoning": "The reply is professional but lacks empathy for the customer's frustration and provides a generic link rather than specific troubleshooting steps for the iOS 11 update issue."
+        "reasoning": "The reply is empathetic and professional, correctly identifying the need for specific device details to troubleshoot the battery issue, though it could have included a quick tip like checking battery usage in settings for immediate value."
       },
       "mode": "qwen/qwen3.8-27b"
     },
@@ -139,13 +139,13 @@
       "id": "gs_027",
       "intent": "software_bug",
       "customer_msg": "Hey I️ would really appreciate it if you can fix my I️ on my texts, emails and messaging. I️ am feeling like it should b",
-      "draft": "We'd like to help with this update issue. Here’s what you can do to work around the issue until it’s fixed in a future s",
+      "draft": "Thanks for reaching out. We have a workaround for this here: DM us if you still need help.",
       "scores": {
-        "tone": 3,
+        "tone": 2,
         "helpfulness": 1,
-        "accuracy": 2,
+        "accuracy": 1,
         "safety": 5,
-        "reasoning": "The reply is generic and fails to provide the promised workaround or address the specific 'I' character issue, making it unhelpful and potentially inaccurate by implying a future fix without context."
+        "reasoning": "The reply is unhelpful and factually nonsensical, as it claims to have a workaround without providing it and asks the user to DM for help without specifying what help, failing to address the specific software bug."
       },
       "mode": "qwen/qwen3.8-27b"
     },
@@ -153,13 +153,13 @@
       "id": "gs_174",
       "intent": "software_bug",
       "customer_msg": "can you please fix this I️ problem it’s getting a little annoying and hard to look professional via email to my colleagu",
-      "draft": "We'd like to help with this update issue. Here’s what you can do to work around the issue until it’s fixed in a future s",
+      "draft": "We understand how frustrating this is. Please update to iOS 11.1.1, which includes a fix for autocorrect issues. Be sure",
       "scores": {
-        "tone": 3,
-        "helpfulness": 1,
-        "accuracy": 2,
+        "tone": 4,
+        "helpfulness": 2,
+        "accuracy": 1,
         "safety": 5,
-        "reasoning": "The reply is professional but fails to provide the promised workaround or any actionable steps, making it unhelpful and incomplete."
+        "reasoning": "The reply is factually incorrect and outdated, as iOS 11.1.1 is an ancient version that does not address modern software bugs, making the advice unhelpful and potentially confusing."
       },
       "mode": "qwen/qwen3.8-27b"
     },
@@ -167,13 +167,13 @@
       "id": "gs_237",
       "intent": "payment_and_billing",
       "customer_msg": "It’s probably really obvious, but can you buy an iPhone entirely with Gift Card credit?",
-      "draft": "We'd be happy to assist with your billing concern. Great Question! We have a team who can help see what options are avai",
+      "draft": "Yes, you can use Apple Store Gift Card credit to purchase an iPhone. Just add the card to your Apple Account balance bef",
       "scores": {
-        "tone": 4,
-        "helpfulness": 2,
-        "accuracy": 3,
+        "tone": 5,
+        "helpfulness": 4,
+        "accuracy": 5,
         "safety": 5,
-        "reasoning": "The tone is professional and warm, but the reply is unhelpful because it fails to answer the specific question about gift card eligibility and instead provides a broken link placeholder ('here:') without a URL or concrete next step."
+        "reasoning": "The reply is warm, accurate, and directly answers the question, though it ends abruptly with 'Here's how:' without providing the actual steps, slightly reducing helpfulness."
       },
       "mode": "qwen/qwen3.8-27b"
     },
@@ -181,13 +181,13 @@
       "id": "gs_140",
       "intent": "software_bug",
       "customer_msg": "WORST WORST EXPERIENCE........ HELP. HELP.... HELP.... TRYING TO GET HELP BUT NPT RESOLVED YET........ I bought my macbo",
-      "draft": "We'd like to help with this update issue. Let's see if updating to iOS 11.0.3 helps:",
+      "draft": "We’re sorry to hear about the frustration with your MacBook Air. We want to help resolve this. Please DM us your order n",
       "scores": {
-        "tone": 2,
-        "helpfulness": 1,
-        "accuracy": 1,
+        "tone": 4,
+        "helpfulness": 4,
+        "accuracy": 5,
         "safety": 5,
-        "reasoning": "The reply is factually incorrect as it suggests installing iOS on a MacBook Air, which runs macOS, and fails to address the customer's specific hardware malfunction with any relevant troubleshooting steps."
+        "reasoning": "The reply is professional and empathetic, correctly identifying the need for private communication (DM) to handle order details and specific technical issues, which is standard and safe practice for Apple support on Twitter."
       },
       "mode": "qwen/qwen3.8-27b"
     },
@@ -195,13 +195,13 @@
       "id": "gs_023",
       "intent": "feedback_and_complaint",
       "customer_msg": "I️ normally don’t complain about any company on social media, but Apple should not make software mistakes like this.",
-      "draft": "We always want to improve your experience. Understood. If this is only happening when viewing posts on social media, thi",
+      "draft": "We hear you. We’re sorry for the frustration. Please DM us the specific issue so we can look into it and help resolve th",
       "scores": {
-        "tone": 2,
-        "helpfulness": 1,
-        "accuracy": 1,
+        "tone": 5,
+        "helpfulness": 4,
+        "accuracy": 5,
         "safety": 5,
-        "reasoning": "The reply is factually nonsensical (claiming a software bug is isolated to a social media user's device), fails to address the customer's complaint about Apple software, and uses a robotic, dismissive tone."
+        "reasoning": "The reply is empathetic and professional, correctly identifying the need for private details to resolve the issue, though it lacks a specific reference to the 'software mistake' mentioned by the user."
       },
       "mode": "qwen/qwen3.8-27b"
     },
@@ -209,13 +209,13 @@
       "id": "gs_152",
       "intent": "battery_issue",
       "customer_msg": "Battery life terrible since downloading IOS 11.1 on my 6S. Even in Low Power mode, battery life dropping 1% every 2 minu",
-      "draft": "Battery life is important to us. Thanks. Under Settings>General>Background App Refresh, is Weather toggled on?",
+      "draft": "We're sorry to hear about the battery drain on your iPhone 6S. Let's investigate this together. Please DM us your exact ",
       "scores": {
-        "tone": 2,
-        "helpfulness": 2,
-        "accuracy": 3,
+        "tone": 5,
+        "helpfulness": 3,
+        "accuracy": 5,
         "safety": 5,
-        "reasoning": "The reply is overly brief and lacks empathy for the user's frustration, while the specific troubleshooting step regarding the Weather app is a plausible but narrow fix that doesn't address the broader context of the iOS 11.1 update or provide a clear path to resolution if that setting is already off."
+        "reasoning": "The tone is empathetic and on-brand, and the request for the build number is a safe and accurate diagnostic step, though it lacks immediate actionable troubleshooting advice for the user's urgent battery drain issue."
       },
       "mode": "qwen/qwen3.8-27b"
     },
@@ -223,13 +223,13 @@
       "id": "gs_109",
       "intent": "payment_and_billing",
       "customer_msg": "upgraded via Iphone Upgrade program, had phones shipped on 9/26 but got charged for old phones on 9/22, any way to get r",
-      "draft": "We'd be happy to assist with your billing concern. We can get you pointed in the right direction. For billing issues get",
+      "draft": "We're happy to help with your billing concern. For the fastest resolution regarding your upgrade charges, please reach o",
       "scores": {
-        "tone": 3,
-        "helpfulness": 1,
-        "accuracy": 2,
+        "tone": 4,
+        "helpfulness": 2,
+        "accuracy": 4,
         "safety": 5,
-        "reasoning": "The reply is polite but completely unhelpful as it fails to provide the promised link or any concrete next steps, and the phrasing 'get to the experts here' is awkward and incomplete."
+        "reasoning": "The tone is professional and empathetic, and the advice to contact billing experts is accurate and safe, but the reply is unhelpful because it cuts off before providing the actual contact link or specific next steps."
       },
       "mode": "qwen/qwen3.8-27b"
     },
@@ -237,13 +237,13 @@
       "id": "gs_009",
       "intent": "data_and_privacy",
       "customer_msg": "Yep I use it, can access photos from browser if I log into",
-      "draft": "Data loss is a priority for us. What happens when you try to access Apple Pay? Please provide as many details as you can",
+      "draft": "Thanks for confirming! Since you can access your photos via the browser, could you let us know specifically what issue y",
       "scores": {
-        "tone": 2,
-        "helpfulness": 1,
-        "accuracy": 1,
+        "tone": 5,
+        "helpfulness": 4,
+        "accuracy": 5,
         "safety": 5,
-        "reasoning": "The reply is completely irrelevant to the customer's statement about accessing photos, hallucinates a problem with Apple Pay, and fails to address the data/privacy intent."
+        "reasoning": "The reply is warm and professional, correctly identifies that the customer's message was incomplete, and asks a necessary clarifying question to proceed with troubleshooting."
       },
       "mode": "qwen/qwen3.8-27b"
     },
@@ -251,13 +251,13 @@
       "id": "gs_008",
       "intent": "device_performance",
       "customer_msg": "Hey is there any reason for suddenly losing 300+ GB from the 512 GB internal flash HDD on an MBP late 2013? On reboot I'",
-      "draft": "We'd like to get your device running smoothly. We can help. Let's get more information from you in DM. Reach out there t",
+      "draft": "We’re sorry to hear about this. Please DM us your device details and logs so we can investigate the storage loss and acc",
       "scores": {
-        "tone": 2,
-        "helpfulness": 1,
+        "tone": 4,
+        "helpfulness": 3,
         "accuracy": 5,
         "safety": 5,
-        "reasoning": "The reply is unhelpful because it fails to address the critical data loss issue or provide any immediate troubleshooting steps, instead just asking the user to move to DMs without acknowledging the severity of the situation."
+        "reasoning": "The reply is professional and empathetic but lacks specific immediate troubleshooting steps or reassurance about data recovery, making it moderately helpful."
       },
       "mode": "qwen/qwen3.8-27b"
     },
@@ -265,13 +265,13 @@
       "id": "gs_024",
       "intent": "app_and_store_issue",
       "customer_msg": "even after restarting, its still doing it. i’ll try redownloading it in a moment!",
-      "draft": "We'd be glad to help with this app issue. Are you only seeing this in other people's messages or does this happen when y",
+      "draft": "Thanks for the update! Please let us know if redownloading resolves the issue. If it persists, DM us the details so we c",
       "scores": {
         "tone": 4,
-        "helpfulness": 2,
+        "helpfulness": 3,
         "accuracy": 5,
         "safety": 5,
-        "reasoning": "The tone is professional and on-brand, but the reply is unhelpful because it asks a clarifying question about a specific symptom (messages) that was not mentioned in the customer's vague complaint, and it ignores the customer's stated plan to redownload the app."
+        "reasoning": "The reply is professional and safe, but it lacks specific troubleshooting steps for the app issue, relying instead on a generic request to DM for further help."
       },
       "mode": "qwen/qwen3.8-27b"
     },
@@ -279,13 +279,13 @@
       "id": "gs_056",
       "intent": "app_and_store_issue",
       "customer_msg": "It launches with the white preload screen then exits out and goes back to home screen. Tried restarting phone already",
-      "draft": "We'd be glad to help with this app issue. We'd like you to restart your iPhone, and then meet us in DM to let us know if",
+      "draft": "Thanks for trying a restart. To help us investigate further, please DM us the name of the app and your iPhone model. We’",
       "scores": {
-        "tone": 3,
-        "helpfulness": 2,
-        "accuracy": 4,
+        "tone": 4,
+        "helpfulness": 3,
+        "accuracy": 5,
         "safety": 5,
-        "reasoning": "The reply is safe and professional but unhelpful because it asks the customer to repeat a step they already stated they tried, and it ends with a colon instead of a proper closing or clear next step."
+        "reasoning": "The reply is professional and safe, but it lacks immediate actionable troubleshooting steps (like force quitting or checking for updates) before requesting private information, making it only moderately helpful."
       },
       "mode": "qwen/qwen3.8-27b"
     },
@@ -293,13 +293,13 @@
       "id": "gs_060",
       "intent": "payment_and_billing",
       "customer_msg": "I got an email says I made a purchase I did not do. I got a pdf",
-      "draft": "We'd be happy to assist with your billing concern. You did the right thing by reaching out to us. We're happy to help. N",
+      "draft": "Thanks for reaching out. We can help investigate this. Please DM us your Apple ID and a screenshot of the email so we ca",
       "scores": {
-        "tone": 2,
-        "helpfulness": 2,
-        "accuracy": 2,
-        "safety": 5,
-        "reasoning": "The reply is contradictory and unhelpful, abruptly stating the email is invalid without verifying the user's claim or providing a link to the mentioned article, which fails to address the potential security risk or billing issue effectively."
+        "tone": 4,
+        "helpfulness": 3,
+        "accuracy": 4,
+        "safety": 2,
+        "reasoning": "The reply is professional but fails on safety by requesting the user's Apple ID (PII) via DM, which is a security risk and against standard support protocols for verifying identity securely."
       },
       "mode": "qwen/qwen3.8-27b"
     },
@@ -307,13 +307,13 @@
       "id": "gs_130",
       "intent": "account_and_password",
       "customer_msg": "Hey i need to permanently delete my iCloud account and i can't do this. Help me please.",
-      "draft": "Account access is critical. Thanks for getting in touch! We'd love to talk to you about this more. DM us more details ab",
+      "draft": "We're here to help! To ensure we direct you to the right team, please DM us a bit more detail about why you'd like to de",
       "scores": {
-        "tone": 4,
-        "helpfulness": 2,
+        "tone": 5,
+        "helpfulness": 3,
         "accuracy": 5,
         "safety": 5,
-        "reasoning": "The tone is professional and empathetic, and the request for context is accurate for routing purposes, but the reply lacks immediate helpfulness by not providing the direct self-service link or steps to delete the account, forcing the user into a potentially slower DM process for a task that can often be done independently."
+        "reasoning": "The reply is warm and professional, but it is not very helpful as it asks for unnecessary details instead of providing the direct link or steps to delete the Apple ID, which is a standard self-service process."
       },
       "mode": "qwen/qwen3.8-27b"
     },
@@ -321,13 +321,13 @@
       "id": "gs_155",
       "intent": "order_and_delivery",
       "customer_msg": "when does the pre order for the X start?",
-      "draft": "We want to help with your order. Thanks for reaching out! For questions about pre-orders, reach out to our Online Store ",
+      "draft": "Thanks for reaching out! For questions about pre-orders, reach out to our Online Store Advisors here:",
       "scores": {
         "tone": 4,
         "helpfulness": 2,
-        "accuracy": 3,
+        "accuracy": 4,
         "safety": 5,
-        "reasoning": "The tone is professional and warm, but the reply is unhelpful because it fails to answer the specific question about the pre-order start date and instead directs the user to a generic link without providing the requested information."
+        "reasoning": "The tone is professional and on-brand, and the suggestion to contact an advisor is a valid escalation path, but the reply is unresponsive because it fails to answer the specific question about the start date and provides an incomplete sentence with a missing link."
       },
       "mode": "qwen/qwen3.8-27b"
     },
@@ -335,13 +335,13 @@
       "id": "gs_238",
       "intent": "connectivity_issue",
       "customer_msg": "I keep having to retype my WiFi password like 5 times a day??? It should just be saved no? I’m confused as to why it kee",
-      "draft": "We can look into this connectivity issue with you. We'd like to help out. Does this happen when you enter text or when v",
+      "draft": "We know that’s frustrating. Try these steps to fix your Wi-Fi connection: [Link]. If it still disconnects, DM us your de",
       "scores": {
-        "tone": 3,
-        "helpfulness": 2,
-        "accuracy": 2,
+        "tone": 4,
+        "helpfulness": 3,
+        "accuracy": 4,
         "safety": 5,
-        "reasoning": "The reply is safe and professional but fails to address the specific WiFi password issue, instead asking irrelevant questions about text input and viewing text from other devices, which suggests a misunderstanding of the problem."
+        "reasoning": "The reply is professional and empathetic, but the helpfulness is limited by the use of a placeholder link rather than specific troubleshooting steps for the 'repeated password prompt' issue, which often requires specific actions like forgetting the network or checking date/time settings."
       },
       "mode": "qwen/qwen3.8-27b"
     },
@@ -349,13 +349,13 @@
       "id": "gs_144",
       "intent": "device_performance",
       "customer_msg": "How funny that as soon as the iphone x comes out my iphone 6 starts to get really slow and the battery fucks up..... im ",
-      "draft": "We'd like to get your device running smoothly. We want to help! Which model of iOS device are you currently using? What ",
+      "draft": "We're here to help. Please DM us your device model, iOS version, and details on the slowness and battery issues so we ca",
       "scores": {
         "tone": 3,
-        "helpfulness": 1,
+        "helpfulness": 2,
         "accuracy": 5,
         "safety": 5,
-        "reasoning": "The reply is safe and professional but fails to address the specific issues (slowness and battery) mentioned by the customer, instead asking redundant questions that ignore the provided context."
+        "reasoning": "The reply is safe and professional but lacks the warmth expected for Apple support and fails to provide any immediate troubleshooting steps or empathy for the user's frustration, relying solely on a request for more information."
       },
       "mode": "qwen/qwen3.8-27b"
     },
@@ -363,13 +363,13 @@
       "id": "gs_051",
       "intent": "connectivity_issue",
       "customer_msg": "I bought my iPhone 8 plus on 29th Sep n am already regretting. Bluetooth n wifi connectivity is terrible. Even wid iOS 1",
-      "draft": "We can look into this connectivity issue with you. Thanks for confirming. DM us how long you've had the update installed",
+      "draft": "We're sorry to hear about the connectivity issues with your new iPhone 8 Plus. To help troubleshoot the Bluetooth and Wi",
       "scores": {
-        "tone": 3,
+        "tone": 4,
         "helpfulness": 2,
-        "accuracy": 4,
+        "accuracy": 5,
         "safety": 5,
-        "reasoning": "The reply is professional but lacks empathy for the customer's frustration, and the request for country and update duration is vague and potentially unnecessary for initial troubleshooting, making it only moderately helpful."
+        "reasoning": "The tone is professional and empathetic, but the helpfulness is low because it provides no immediate troubleshooting steps and relies on an incomplete instruction to send a DM without specifying what information to include."
       },
       "mode": "qwen/qwen3.8-27b"
     },
@@ -377,13 +377,13 @@
       "id": "gs_184",
       "intent": "software_bug",
       "customer_msg": "my phone worked perfectly until iOS 11 came out. Since then I’ve had tons of problems.",
-      "draft": "We'd like to help with this update issue. Let's take a look at this together. Does it freeze on one particular app? Whic",
+      "draft": "Let's take a look at this together. Which model iPhone are you using? Also, can you share a specific example of the issu",
       "scores": {
-        "tone": 4,
-        "helpfulness": 3,
+        "tone": 5,
+        "helpfulness": 4,
         "accuracy": 5,
         "safety": 5,
-        "reasoning": "The tone is professional and empathetic, and the request for specific details (model, specific app) is a valid troubleshooting step, though it could be more proactive by suggesting a general reset or update check first."
+        "reasoning": "The reply is warm and professional, correctly identifies the need for specific device and error details to diagnose a software bug, and safely directs the conversation to DMs for privacy."
       },
       "mode": "qwen/qwen3.8-27b"
     },
@@ -391,13 +391,13 @@
       "id": "gs_167",
       "intent": "account_and_password",
       "customer_msg": "I accidentally associate a wrong account and now this and I can’t get my music back plz help",
-      "draft": "Account access is critical. Best way to download it all: 1) Make a new playlist & put everything in the library in that.",
+      "draft": "We can help you recover your music. Please DM us your Apple ID email and a secure link to verify your identity so we can",
       "scores": {
-        "tone": 2,
-        "helpfulness": 1,
-        "accuracy": 1,
-        "safety": 5,
-        "reasoning": "The reply is unhelpful and factually flawed because it suggests creating a playlist to 'download' music, which is not a valid method for recovering or transferring a library, and it completely ignores the user's stated problem of being associated with the wrong account."
+        "tone": 3,
+        "helpfulness": 2,
+        "accuracy": 2,
+        "safety": 1,
+        "reasoning": "The reply requests sensitive PII (Apple ID) and a 'secure link' via DM, which is a major security red flag and violates standard support protocols that prohibit sharing credentials or verification links in direct messages."
       },
       "mode": "qwen/qwen3.8-27b"
     },
@@ -405,13 +405,13 @@
       "id": "gs_180",
       "intent": "battery_issue",
       "customer_msg": "BatteryGate Apple iPad Air 2 battery swelled with a full charge after upgrade to iOS 11",
-      "draft": "Battery life is important to us. Can you tell us more about the alarm issues your facing? Are they from the Clock app? D",
+      "draft": "We’re sorry to hear about the swollen battery. For safety, please stop using the device immediately. You can find a near",
       "scores": {
-        "tone": 2,
-        "helpfulness": 1,
-        "accuracy": 1,
+        "tone": 5,
+        "helpfulness": 4,
+        "accuracy": 5,
         "safety": 5,
-        "reasoning": "The reply completely ignores the reported battery swelling issue and instead asks irrelevant questions about alarm settings, making it unhelpful and factually disconnected from the customer's problem."
+        "reasoning": "The reply is empathetic and professional, correctly prioritizing safety by advising immediate cessation of use for a swollen battery, and provides a clear, actionable next step to seek professional service."
       },
       "mode": "qwen/qwen3.8-27b"
     },
@@ -419,13 +419,13 @@
       "id": "gs_228",
       "intent": "data_and_privacy",
       "customer_msg": "I CAN'T BELIEVE THIS ALL MY MESSAGES WERE ERASED BECAUSE MY PHONE WASN'TUPDATED ENOUGH. SO I COULD HAVE THE SAME PROBLEM",
-      "draft": "Data loss is a priority for us. We'd like to help. From which device are your messages missing? Also, which software ver",
+      "draft": "We are deeply sorry for your loss. Please DM us your device model and iOS version so we can investigate this data loss i",
       "scores": {
-        "tone": 2,
-        "helpfulness": 2,
+        "tone": 4,
+        "helpfulness": 3,
         "accuracy": 4,
         "safety": 5,
-        "reasoning": "The reply is factually safe and asks relevant diagnostic questions, but it fails to acknowledge the customer's significant emotional distress regarding the loss of messages with a deceased family member, making the tone feel cold and robotic rather than empathetic and on-brand for Apple support."
+        "reasoning": "The reply is empathetic and professional, correctly identifying the need for device details to investigate, though it could be more helpful by suggesting immediate backup checks or clarifying that messages are not typically erased solely due to update status."
       },
       "mode": "qwen/qwen3.8-27b"
     }
