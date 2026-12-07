@@ -6,6 +6,20 @@ an ai-powered customer support agent built for **AppleSupport** using real twitt
 
 ---
 
+## quick live demo (~5–10 seconds)
+
+```bash
+# test built-in auto-handle + escalation cases end-to-end
+python demo.py
+
+# or test any custom customer message live
+python demo.py "My iPhone battery drains fast after updating iOS"
+```
+
+runs live with `GROQ_API_KEY` (or `OPENAI_API_KEY`) in `.env`, or falls back cleanly to local mock/tfidf mode when no key is set.
+
+---
+
 ## reproduce headline results in under 15 minutes
 
 ```bash
@@ -105,6 +119,7 @@ python src/human_judge_agreement.py
 
 ```
 brand-support-ai-agent/
+├── demo.py                — single-command live pipeline demo
 ├── PROJECT.html           — project info, tools, dataset
 ├── README.md              — this file
 ├── RESULTS.md             — full results, failure analysis, misleading headline
