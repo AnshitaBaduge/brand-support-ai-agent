@@ -2,7 +2,7 @@
 
 an ai-powered customer support agent built for **AppleSupport** using real twitter support conversations (~3m tweets). classifies customer intents, drafts replies grounded in historical brand replies, and routes messages to escalation when needed.
 
-> **hiver sde intern take-home assignment**
+> **end-to-end customer support ai prototype**
 
 ---
 
@@ -105,7 +105,6 @@ python src/human_judge_agreement.py
 
 ```
 brand-support-ai-agent/
-├── BLUEPRINT.pdf          — original assignment spec (read-only)
 ├── PROJECT.html           — project info, tools, dataset
 ├── README.md              — this file
 ├── RESULTS.md             — full results, failure analysis, misleading headline
