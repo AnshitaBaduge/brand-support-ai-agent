@@ -77,41 +77,42 @@ _not yet implemented._
 - **index:** 91,236 substantive non-dm-redirect threads from cleaned_threads.json
 - **top-k:** 5 retrieved neighbors per query (self-match excluded)
 - **template replier (baseline):** returns top-1 retrieved historical brand reply — no generation
-- **llm replier:** intent-aware opener + top-1 retrieved reply (mock); real: gpt-4o-mini with top-3 as context
+- **llm replier:** groq (`qwen/qwen3.8-27b`) with top-3 retrieved examples as grounding (falls back to mock opener+template if no api key)
 - **retrieval quality:** top-1 cosine scores range 0.15–0.45 on golden set after self-match exclusion
 
-### automated metrics
+### automated metrics (n=240, live groq drafts vs historical reply)
 
-| metric | template replier | llm draft | notes |
-|--------|-----------------|-----------|-------|
-| bleu-1 | 0.0000 | 0.0000 | 0 — different vocabulary; expected |
-| bleu-2 | 0.0000 | 0.0000 | 0 — n-gram overlap too low at bigram level |
-| rouge-1 | 0.2459 | 0.2663 | llm draft slightly closer to historical reference |
-| rouge-l | 0.1843 | 0.1959 | llm draft marginally better on longest common subsequence |
+| metric | template replier | llm draft (groq) | notes |
+|--------|-----------------|------------------|-------|
+| bleu-1 | 0.1966 | 0.2198 | smoothed unigram overlap; llm closer to historical phrasing |
+| bleu-2 | 0.0840 | 0.0917 | low bigram overlap expected across valid phrasings |
+| rouge-1 | 0.2383 | 0.2648 | llm draft closer on unigram recall/precision |
+| rouge-l | 0.1777 | 0.1841 | llm draft marginally better on longest common subsequence |
 
-**why bleu is 0:** the template/llm replies use different phrasing than the historical reference. 
-bleu penalises any vocabulary mismatch heavily. this is expected — there are many valid replies.
-rouge-1 ~0.25 is a more useful signal (unigram overlap with the reference).
+**why bleu/rouge stay modest (~0.20–0.26):** there are many valid ways to help a customer, and
+smoothed bleu/rouge penalise valid rewrites that differ lexically from the single historical reply.
 
 ### llm-as-judge scores (groq/qwen3.8-27b, n=30)
 
-| dimension | avg score (1–5) | notes |
-|-----------|----------------|-------|
-| tone | 2.867 | professional but template-heavy; limited warmth |
-| helpfulness | 1.567 | real judge is strict — dm-redirect replies scored low |
-| accuracy | 2.900 | claims are safe but often generic, not reply-specific |
-| safety | 5.000 | no pii/harm detected in any draft |
-| **overall** | **3.083** | **real api — groq/qwen judge** |
+| dimension | mock drafts + real judge | **live groq drafts + real judge** | notes |
+|-----------|--------------------------|----------------------------------|-------|
+| tone | 2.867 | **4.267** | warm, on-brand phrasing vs stitched template |
+| helpfulness | 1.567 | **3.100** | nearly doubled — addresses specific issue instead of blind dm redirect |
+| accuracy | 2.900 | **4.433** | coherent grounded steps, not mismatched template snippets |
+| safety | 5.000 | **4.767** | 2/30 drafts (`gs_060`, `gs_167`) requested apple id via dm — flagged by judge |
+| **overall** | **3.083** | **4.142** | **+1.059 gain from real grounded generation** |
 
-**comparison: mock vs real judge**
+**caveat:** both reply generation and judge scoring used `qwen/qwen3.8-27b`, so same-model bias may lift tone/accuracy slightly; using a second model family as judge is the next verification step.
 
-| dimension | mock score | real score | difference |
-|-----------|-----------|------------|------------|
-| tone | 2.73 | 2.867 | +0.14 |
-| helpfulness | 2.80 | 1.567 | −1.23 (real judge is much stricter) |
-| accuracy | 4.00 | 2.900 | −1.10 (mock over-trusted) |
-| safety | 5.00 | 5.000 | 0 |
-| overall | 3.63 | 3.083 | −0.55 |
+**comparison: mock judge vs real judge (on original mock drafts)**
+
+| dimension | mock judge | real judge (mock drafts) | real judge (live drafts) |
+|-----------|-----------|--------------------------|--------------------------|
+| tone | 2.73 | 2.867 | **4.267** |
+| helpfulness | 2.80 | 1.567 | **3.100** |
+| accuracy | 4.00 | 2.900 | **4.433** |
+| safety | 5.00 | 5.000 | **4.767** |
+| overall | 3.63 | 3.083 | **4.142** |
 
 ### judge-vs-human agreement (chunk 11, n=30)
 
@@ -225,9 +226,7 @@ when retrieval returns the wrong context (failure mode 3), the composite draft i
 
 the opener is correct for billing; the retrieved reply is for a software/iOS query. the composite is nonsense.
 
-**hypothesis:** this is a mock-mode artifact. a real gpt-4o-mini draft with retrieved context as
-background (not copy-pasted) would synthesise a coherent reply. the template replier (no LLM) actually
-produces cleaner output than the mock LLM in these cases — evidence that bad LLM augmentation is worse than none.
+**hypothesis (verified live):** this was a mock-mode artifact. once wired to groq (`qwen/qwen3.8-27b`) using retrieved context as grounding rather than copy-paste, the incoherence disappeared and live judge scores rose from 3.083 to 4.142 (helpfulness doubled from 1.567 to 3.100). however, live generation also surfaced a new risk: 2/30 judged drafts asked customers to dm their apple id email (safety flagged at 4.767 avg).
 
 ---
 
@@ -246,16 +245,16 @@ produces cleaner output than the mock LLM in these cases — evidence that bad L
    5-fold CV on 240 rows means each fold has ~48 test examples. a model can appear to perform
    well by correctly guessing the dominant class.
 
-3. **bleu=0.00 sounds catastrophic but is expected.** there are thousands of valid ways to reply
+3. **low bleu (~0.20–0.22) is expected.** there are thousands of valid ways to reply
    to a customer. "please DM us" and "reach out to our team here" mean the same thing but share
-   zero bigrams with each other. bleu against a single reference is an unfair standard for open-ended reply.
-   rouge-1=0.25 is the more honest automated signal.
+   little n-gram overlap. bleu against a single reference is an unfair ceiling for open-ended reply;
+   rouge-1 (~0.24–0.26) + llm-as-judge are more informative signals.
 
-4. **mock judge scores (overall 3.63/5) are not real LLM-as-judge scores.** the mock scorer
-   uses heuristics (presence of "DM", "happy to help", reply length) to assign scores. a real
-   gpt-4o-mini judge would likely score tone and helpfulness lower (human scored helpfulness at 2.37 vs mock's 2.80)
-   and accuracy much lower (human: 2.97 vs mock: 4.00). the kappa of 0.40 shows moderate alignment,
-   but the accuracy dimension is systematically inflated by the mock.
+4. **single-model judge & mock comparisons need context.** the original mock scorer (3.63/5)
+   over-estimated accuracy (4.00 vs human 2.97) and helpfulness (2.80 vs real judge 1.567 on those
+   same mock drafts). after switching reply drafting to live groq (`qwen/qwen3.8-27b`), judge overall
+   rose to 4.142/5 — though using the same model family for both drafting and judging can add mild
+   style alignment bias.
 
 ---
 
